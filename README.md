@@ -2,6 +2,7 @@
 
 A full-stack event management web application designed to simplify event planning, scheduling, category filtering, and attendee RSVP coordination.
 
+**Live Website:** [https://akshit19671.github.io/event-mate/](https://akshit19671.github.io/event-mate/)  
 **Portfolio:** [https://akshit19671.github.io/portfolio/](https://akshit19671.github.io/portfolio/)  
 **Repository:** [https://github.com/Akshit19671/event-mate](https://github.com/Akshit19671/event-mate)
 
