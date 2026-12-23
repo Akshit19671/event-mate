@@ -1,29 +1,116 @@
 [
   {
-    "id": "evt-1",
-    "title": "AI & WebGL Hackathon",
-    "category": "Tech",
-    "date": "2026-04-12",
-    "location": "Chitkara University Auditorium",
-    "description": "24-hour student build sprint exploring Gemini API and Three.js.",
-    "rsvps": 42
+    "id": "evt-101",
+    "title": "AI & WebGL Build Sprint 2027",
+    "category": "Hackathon",
+    "date": "2027-01-18",
+    "time": "09:30 AM",
+    "location": "Turing Auditorium, Chitkara University",
+    "host": "Akshit & DSC Core",
+    "price": "Free",
+    "capacity": 120,
+    "rsvps": 94,
+    "banner": "indigo",
+    "description": "A 24-hour intensive build sprint focused on Gemini API agents, real-time Three.js 3D interfaces, and high-craft shipping. Mentorship, API credits, and demo day prizes included.",
+    "agenda": [
+      "09:30 AM — Check-in & Team Formation",
+      "11:00 AM — Problem Statements & API Workshop",
+      "06:00 PM — Mentor Checkpoints",
+      "09:00 AM (Day 2) — Final Demos & Judging"
+    ]
   },
   {
-    "id": "evt-2",
+    "id": "evt-102",
     "title": "Global Exchange Cultural Night",
     "category": "Community",
-    "date": "2026-05-03",
-    "location": "Campus Amphitheater",
-    "description": "Celebrating international collaboration and student stories.",
-    "rsvps": 68
+    "date": "2027-01-25",
+    "time": "06:00 PM",
+    "location": "Main Amphitheater, Campus Plaza",
+    "host": "International Relations Office",
+    "price": "Free",
+    "capacity": 200,
+    "rsvps": 148,
+    "banner": "amber",
+    "description": "Celebrating cross-cultural stories, food booths, music, and student experiences from partner universities including Telkom University, Indonesia.",
+    "agenda": [
+      "06:00 PM — Opening Showcase",
+      "07:00 PM — Exchange Scholar Fireside Chat",
+      "08:00 PM — Acoustic Live Set & Food Tasting"
+    ]
   },
   {
-    "id": "evt-3",
-    "title": "Computer Networks Workshop",
+    "id": "evt-103",
+    "title": "Low-Level Networking & Wireshark Lab",
     "category": "Workshop",
-    "date": "2026-05-18",
-    "location": "Lab 304",
-    "description": "Hands-on TCP/HTTP socket programming and Wireshark packet analysis.",
-    "rsvps": 31
+    "date": "2027-02-04",
+    "time": "02:00 PM",
+    "location": "Systems Lab 304",
+    "host": "ACM Systems Chapter",
+    "price": "Free",
+    "capacity": 60,
+    "rsvps": 44,
+    "banner": "emerald",
+    "description": "Hands-on engineering workshop dissecting TCP handshakes, HTTP caching proxies, UDP datagrams, and live packet captures using Python sockets and Wireshark.",
+    "agenda": [
+      "02:00 PM — Packet Capture Setup",
+      "02:45 PM — Building a Caching Proxy in Python",
+      "03:45 PM — Live Benchmark & Q&A"
+    ]
+  },
+  {
+    "id": "evt-104",
+    "title": "Design Systems & Interactive UX Night",
+    "category": "Tech",
+    "date": "2027-02-12",
+    "time": "05:00 PM",
+    "location": "Innovation Studio B2",
+    "host": "Product Guild",
+    "price": "Free",
+    "capacity": 80,
+    "rsvps": 57,
+    "banner": "rose",
+    "description": "From raw wireframes to production design tokens and interactive micro-prototypes. Bring your current portfolio or app for live design critiques.",
+    "agenda": [
+      "05:00 PM — Talk: Designing Without Clutter",
+      "05:45 PM — Live Critique Session",
+      "06:45 PM — Networking Mixer"
+    ]
+  },
+  {
+    "id": "evt-105",
+    "title": "Founders & Student Builders Meetup",
+    "category": "Networking",
+    "date": "2027-02-20",
+    "time": "04:00 PM",
+    "location": "Incubation Hub Lounge",
+    "host": "Startup Cell",
+    "price": "Free",
+    "capacity": 50,
+    "rsvps": 39,
+    "banner": "cyan",
+    "description": "Connect with alumni engineers, indie makers, and student founders shipping real SaaS tools, AI workflows, and open-source libraries.",
+    "agenda": [
+      "04:00 PM — Lightning Product Pitches",
+      "05:00 PM — Open Roundtable & Hiring Leads"
+    ]
+  },
+  {
+    "id": "evt-106",
+    "title": "Applied Fuzzy Logic & AI Symposium",
+    "category": "Tech",
+    "date": "2027-03-02",
+    "time": "10:30 AM",
+    "location": "Seminar Hall C",
+    "host": "AI Research Forum",
+    "price": "Free",
+    "capacity": 100,
+    "rsvps": 61,
+    "banner": "violet",
+    "description": "Exploring interpretable AI, soft computing, Mamdani vs. Sugeno inference models, and healthcare risk modeling using real clinical datasets.",
+    "agenda": [
+      "10:30 AM — Keynote: Interpretable Medical AI",
+      "11:30 AM — Notebook Walkthrough & Evaluation",
+      "12:30 PM — Poster Presentations"
+    ]
   }
 ]
