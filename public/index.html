@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Event Mate — Event Planning &amp; Coordination</title>
+    <style>
+      :root { --bg:#090b14; --card:#121629; --border:rgba(129,140,248,0.22); --text:#f8fafc; --muted:#94a3b8; --accent:#818cf8; }
+      * { box-sizing:border-box; margin:0; padding:0; }
+      body { font-family:system-ui,-apple-system,sans-serif; background:var(--bg); color:var(--text); min-height:100vh; padding:24px; }
+      .wrap { max-width:1040px; margin:0 auto; }
+      header { display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px; margin-bottom:28px; }
+      h1 { font-size:1.8rem; }
+      .sub { color:var(--muted); font-size:0.95rem; }
+      .layout { display:grid; grid-template-columns:320px 1fr; gap:24px; }
+      .card { background:var(--card); border:1px solid var(--border); border-radius:16px; padding:20px; }
+      form { display:flex; flex-direction:column; gap:12px; }
+      input, select, textarea { background:rgba(255,255,255,0.05); border:1px solid rgba(255,255,255,0.14); color:var(--text); padding:9px 11px; border-radius:10px; font:inherit; }
+      button { padding:10px 14px; border-radius:10px; border:none; background:var(--accent); color:#090b14; font-weight:700; cursor:pointer; }
+      .filters { display:flex; gap:8px; margin-bottom:16px; flex-wrap:wrap; }
+      .pill { background:rgba(255,255,255,0.06); color:var(--text); padding:6px 12px; border-radius:999px; font-size:0.85rem; }
+      .pill.active { background:var(--accent); color:#090b14; }
+      .events { display:grid; gap:14px; }
+      .evt-top { display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:6px; }
+      .badge { font-size:0.75rem; padding:3px 9px; border-radius:999px; background:rgba(129,140,248,0.18); color:#c7d2fe; }
+      .evt-meta { color:var(--muted); font-size:0.86rem; margin:6px 0 10px; }
+      .evt-actions { display:flex; gap:10px; align-items:center; margin-top:12px; }
+      .btn-del { background:rgba(239,68,68,0.16); color:#fca5a5; }
+      @media (max-width:800px) { .layout { grid-template-columns:1fr; } }
+    </style>
+  </head>
+  <body>
+    <div class="wrap">
+      <header>
+        <div>
+          <h1>Event Mate</h1>
+          <p class="sub">Full-stack event planning, scheduling, and RSVP coordination.</p>
+        </div>
+      </header>
+
+      <div class="layout">
+        <aside class="card">
+          <h2 style="margin-bottom:12px;font-size:1.15rem;">Create Event</h2>
+          <form id="event-form">
+            <input id="title" placeholder="Event title" required />
+            <select id="category">
+              <option value="Tech">Tech</option>
+              <option value="Workshop">Workshop</option>
+              <option value="Community">Community</option>
+            </select>
+            <input id="date" type="date" required />
+            <input id="location" placeholder="Location" required />
+            <textarea id="description" rows="3" placeholder="Short description" required></textarea>
+            <button type="submit">Publish Event</button>
+          </form>
+        </aside>
+
+        <main>
+          <div class="filters" id="filters">
+            <button class="pill active" data-cat="All">All</button>
+            <button class="pill" data-cat="Tech">Tech</button>
+            <button class="pill" data-cat="Workshop">Workshop</button>
+            <button class="pill" data-cat="Community">Community</button>
+          </div>
+          <div id="events-list" class="events"></div>
+        </main>
+      </div>
+    </div>
+    <script src="app.js"></script>
+  </body>
+</html>

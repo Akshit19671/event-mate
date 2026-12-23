@@ -1,0 +1,29 @@
+[
+  {
+    "id": "evt-1",
+    "title": "AI & WebGL Hackathon",
+    "category": "Tech",
+    "date": "2026-04-12",
+    "location": "Chitkara University Auditorium",
+    "description": "24-hour student build sprint exploring Gemini API and Three.js.",
+    "rsvps": 42
+  },
+  {
+    "id": "evt-2",
+    "title": "Global Exchange Cultural Night",
+    "category": "Community",
+    "date": "2026-05-03",
+    "location": "Campus Amphitheater",
+    "description": "Celebrating international collaboration and student stories.",
+    "rsvps": 68
+  },
+  {
+    "id": "evt-3",
+    "title": "Computer Networks Workshop",
+    "category": "Workshop",
+    "date": "2026-05-18",
+    "location": "Lab 304",
+    "description": "Hands-on TCP/HTTP socket programming and Wireshark packet analysis.",
+    "rsvps": 31
+  }
+]

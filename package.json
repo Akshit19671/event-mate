@@ -1,0 +1,9 @@
+{
+  "name": "event-mate",
+  "version": "1.0.0",
+  "description": "Full-stack event management web application for planning and coordination",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  }
+}
