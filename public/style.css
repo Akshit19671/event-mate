@@ -192,3 +192,9 @@ input:focus, select:focus, textarea:focus { border-color: var(--accent); }
   .ticket-card { grid-template-columns: 1fr; }
   .cal-day { min-height: 64px; }
 }
+
+@media print {
+  .navbar, .section-head button, .btn-danger, .toast { display: none !important; }
+  body { background: #fff !important; color: #000 !important; }
+  .ticket-card { border: 1px solid #000 !important; break-inside: avoid; background: #fff !important; color: #000 !important; }
+}

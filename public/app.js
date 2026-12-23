@@ -344,11 +344,22 @@ function openDetail(id) {
   const evt = events.find((e) => e.id === id);
   if (!evt) return;
   let selectedTier = TIERS[0].name;
+  let ticketQty = 1;
+  let promoCode = '';
   const evtComments = comments[id] || [];
   const shareUrl = encodeURIComponent(`${window.location.href.split('#')[0]}#${evt.id}`);
   const shareTxt = encodeURIComponent(`Check out ${evt.title} on Event Mate!`);
 
+  function calcTotal() {
+    const unit = selectedTier === 'VIP Front Row' ? 299 : 0;
+    const raw = unit * ticketQty;
+    if (promoCode === 'CAMPUSVIP') return { raw, discount: raw, total: 0 };
+    if (promoCode === 'EARLY50') return { raw, discount: Math.round(raw * 0.5), total: Math.round(raw * 0.5) };
+    return { raw, discount: 0, total: raw };
+  }
+
   function draw() {
+    const pInfo = calcTotal();
     document.getElementById('detail-content').innerHTML = `
       <div class="banner banner-${evt.banner || 'indigo'}" style="height:165px;">
         <div class="date-chip"><span>${fmtMonthDay(evt.date).mon}</span><strong>${fmtMonthDay(evt.date).day}</strong></div>
@@ -373,11 +384,15 @@ function openDetail(id) {
           <div class="tier-grid" style="margin-bottom:10px;">
             ${TIERS.map((t) => `<button type="button" class="tier-opt ${selectedTier === t.name ? 'active' : ''}" data-tier="${t.name}"><strong>${t.name}</strong><div class="muted" style="font-size:0.75rem;">${t.price}</div></button>`).join('')}
           </div>
-          <form id="rsvp-form" style="display:flex;gap:8px;flex-wrap:wrap;">
-            <input id="rsvp-name" placeholder="Your full name" required style="flex:1;min-width:170px;" />
-            <input id="rsvp-promo" placeholder="Promo (EARLY50)" style="width:140px;" />
-            <button type="submit" class="btn-primary">Claim Ticket</button>
+          <form id="rsvp-form" style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
+            <input id="rsvp-name" placeholder="Your full name" required style="flex:1;min-width:160px;" />
+            <select id="rsvp-qty" style="width:74px;" aria-label="Quantity">
+              ${[1, 2, 3, 4, 5].map((q) => `<option value="${q}" ${ticketQty === q ? 'selected' : ''}>${q}x</option>`).join('')}
+            </select>
+            <input id="rsvp-promo" placeholder="Promo (EARLY50)" value="${promoCode}" style="width:140px;" />
+            <button type="submit" class="btn-primary">Claim (${pInfo.total === 0 ? 'Free' : `Rs. ${pInfo.total}`})</button>
           </form>
+          ${pInfo.discount > 0 ? `<div style="font-size:0.78rem;color:var(--emerald);margin-top:6px;">Promo <strong>${promoCode}</strong> applied — saved Rs. ${pInfo.discount}!</div>` : ''}
         </div>
 
         <div class="comment-box">
@@ -393,26 +408,30 @@ function openDetail(id) {
     `;
 
     document.querySelectorAll('[data-tier]').forEach((b) => b.onclick = () => { selectedTier = b.dataset.tier; draw(); });
+    document.getElementById('rsvp-qty').onchange = (e) => { ticketQty = +e.target.value; draw(); };
+    document.getElementById('rsvp-promo').onchange = (e) => { promoCode = e.target.value.trim().toUpperCase(); draw(); };
     document.getElementById('btn-ics').onclick = () => downloadIcs(evt);
     document.getElementById('btn-share').onclick = async () => { await navigator.clipboard.writeText(`${window.location.href.split('#')[0]}#${evt.id}`); toast('Event link copied!'); };
 
     document.getElementById('rsvp-form').onsubmit = async (e) => {
       e.preventDefault();
       const attendee = document.getElementById('rsvp-name').value.trim();
-      const promo = document.getElementById('rsvp-promo').value.trim().toUpperCase();
+      promoCode = document.getElementById('rsvp-promo').value.trim().toUpperCase();
       if (useLocal) {
-        events = readLocalEvents().map((x) => (x.id === id ? { ...x, rsvps: Math.min(x.capacity, x.rsvps + 1) } : x));
+        events = readLocalEvents().map((x) => (x.id === id ? { ...x, rsvps: Math.min(x.capacity, x.rsvps + ticketQty) } : x));
         writeLocalEvents(events);
       } else {
-        await fetch(`/api/events/${id}/rsvp`, { method: 'POST' });
+        for (let i = 0; i < ticketQty; i += 1) {
+          await fetch(`/api/events/${id}/rsvp`, { method: 'POST' });
+        }
         events = await (await fetch('/api/events')).json();
       }
       const code = `EM-${Math.random().toString(36).slice(2, 8).toUpperCase()}`;
-      tickets.push({ code, eventId: id, title: evt.title, date: evt.date, time: evt.time, location: evt.location, attendee, tier: selectedTier, checkedIn: false });
+      tickets.push({ code, eventId: id, title: evt.title, date: evt.date, time: evt.time, location: evt.location, attendee, tier: `${ticketQty}x ${selectedTier}`, checkedIn: false });
       localStorage.setItem(TICKETS_KEY, JSON.stringify(tickets));
       renderAll();
       document.getElementById('detail-modal').classList.remove('open');
-      toast(`Ticket ${code} (${selectedTier}${promo ? ` · ${promo}` : ''}) confirmed!`);
+      toast(`Ticket ${code} (${ticketQty}x ${selectedTier}) confirmed!`);
     };
 
     document.getElementById('comment-form').onsubmit = (e) => {
