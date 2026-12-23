@@ -1,9 +1,9 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-theme="dark">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Event Mate — Modern Event Discovery &amp; Host Studio</title>
+    <title>Event Mate — Event Discovery, Calendar, Tickets &amp; Host Studio</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
@@ -17,7 +17,10 @@
       <div class="nav-wrap">
         <div class="brand" id="logo-home">
           <div class="brand-mark">E</div>
-          <span>Event Mate</span>
+          <div>
+            <div style="line-height:1.05;">Event Mate</div>
+            <div style="font-size:0.68rem;color:var(--muted);font-weight:500;">Event OS &amp; Ticketing</div>
+          </div>
         </div>
 
         <nav class="nav-tabs" aria-label="Views">
@@ -27,6 +30,7 @@
         </nav>
 
         <div class="nav-right">
+          <button class="icon-btn" id="theme-toggle" title="Toggle Dark/Light mode" aria-label="Toggle theme">&#9728;</button>
           <a href="https://akshit19671.github.io/portfolio/" target="_blank" rel="noreferrer" class="nav-link-ghost">Portfolio</a>
           <button class="btn-primary" id="open-create-btn">+ Host Event</button>
         </div>
@@ -36,32 +40,26 @@
     <main class="container">
       <!-- DISCOVER VIEW -->
       <section class="view active" id="view-discover">
-        <div class="hero">
-          <div class="hero-copy">
-            <span class="eyebrow">EVENT DISCOVERY &amp; TICKETING PLATFORM</span>
-            <h1>Curated campus events, hackathons &amp; builder meetups.</h1>
-            <p class="hero-sub">
-              Discover experiences, claim instant digital QR tickets, save favorites, export calendar invites, and manage live RSVPs in Host Studio.
-            </p>
-          </div>
-          <div class="hero-stats">
-            <div class="mini-stat"><strong id="hero-total-events">6</strong><span>Live Events</span></div>
-            <div class="mini-stat"><strong id="hero-total-rsvps">443</strong><span>Registrations</span></div>
-            <div class="mini-stat"><strong>Free</strong><span>Student Access</span></div>
-          </div>
-        </div>
+        <!-- Featured Spotlight with Live Countdown -->
+        <div class="spotlight" id="spotlight-banner"></div>
 
         <div class="toolbar">
           <div class="search-box">
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
-            <input type="text" id="search-input" placeholder="Search events, venues, or hosts..." />
+            <input type="text" id="search-input" placeholder="Search events, venues, speakers, or hosts..." />
           </div>
 
           <select id="sort-select" class="select-pill" aria-label="Sort events">
             <option value="date">Sort: Soonest</option>
             <option value="popular">Sort: Most Popular</option>
-            <option value="seats">Sort: Most Seats Left</option>
+            <option value="seats">Sort: Seats Left</option>
           </select>
+
+          <div class="view-switch" id="layout-switch">
+            <button class="v-btn active" data-layout="grid">Grid</button>
+            <button class="v-btn" data-layout="list">List</button>
+            <button class="v-btn" data-layout="calendar">Calendar</button>
+          </div>
         </div>
 
         <div class="filter-row" id="category-filters">
@@ -74,29 +72,32 @@
           <button class="chip" data-cat="Saved">Saved</button>
         </div>
 
-        <div class="events-grid" id="events-grid"></div>
+        <div id="events-grid" class="events-grid"></div>
+        <div id="events-calendar" class="calendar-panel" style="display:none;"></div>
       </section>
 
       <!-- MY TICKETS VIEW -->
       <section class="view" id="view-tickets">
         <div class="section-head">
           <div>
-            <h2>My Digital Tickets</h2>
-            <p class="muted">Instant passes generated when you register for an event.</p>
+            <h2>My Digital Tickets &amp; Passes</h2>
+            <p class="muted">Show your QR pass at check-in, print, or manage registrations.</p>
           </div>
+          <button class="btn-outline" onclick="window.print()">Print Passes</button>
         </div>
         <div class="tickets-grid" id="tickets-grid"></div>
       </section>
 
-      <!-- HOST STUDIO VIEW -->
+      <!-- HOST STUDIO PRO VIEW -->
       <section class="view" id="view-host">
         <div class="section-head">
           <div>
-            <h2>Host Studio &amp; Analytics</h2>
-            <p class="muted">Monitor event performance, edit listings, and export registration summaries.</p>
+            <h2>Host Studio Pro</h2>
+            <p class="muted">Analytics, live attendee check-in desk, event CRUD, promo codes &amp; CSV exports.</p>
           </div>
-          <div style="display:flex;gap:10px;flex-wrap:wrap;">
-            <button class="btn-outline" id="export-events-csv">Export CSV</button>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;">
+            <button class="btn-outline" id="export-attendees-csv">Export Attendees CSV</button>
+            <button class="btn-outline" id="export-events-csv">Export Events CSV</button>
             <button class="btn-primary" id="host-create-btn">+ New Event</button>
           </div>
         </div>
@@ -105,36 +106,48 @@
           <article class="kpi-card"><span class="muted">Total Events</span><strong id="kpi-events">0</strong></article>
           <article class="kpi-card"><span class="muted">Total RSVPs</span><strong id="kpi-rsvps">0</strong></article>
           <article class="kpi-card"><span class="muted">Avg Fill Rate</span><strong id="kpi-fill">0%</strong></article>
-          <article class="kpi-card"><span class="muted">Bookmarked</span><strong id="kpi-saved">0</strong></article>
+          <article class="kpi-card"><span class="muted">Check-In Rate</span><strong id="kpi-checkin" style="color:var(--emerald);">0%</strong></article>
         </div>
 
         <div class="host-layout">
           <article class="panel">
             <h3>Registrations by Category</h3>
             <div class="bar-chart" id="category-chart"></div>
-          </article>
-
-          <article class="panel">
-            <h3>Manage Events</h3>
-            <div class="table-wrap">
-              <table class="data-table">
-                <thead>
-                  <tr>
-                    <th>Event</th>
-                    <th>Date</th>
-                    <th>Fill</th>
-                    <th>Actions</th>
-                  </tr>
-                </thead>
-                <tbody id="host-table-body"></tbody>
-              </table>
+            <div style="margin-top:22px;padding-top:16px;border-top:1px solid var(--border);">
+              <h3 style="margin-bottom:8px;">Active Promo Codes</h3>
+              <div style="display:flex;flex-direction:column;gap:8px;font-size:0.84rem;" id="promo-list"></div>
             </div>
           </article>
+
+          <div style="display:flex;flex-direction:column;gap:20px;">
+            <article class="panel">
+              <h3>Manage Events (Edit, Duplicate, Delete)</h3>
+              <div class="table-wrap">
+                <table class="data-table">
+                  <thead><tr><th>Event</th><th>Date</th><th>Fill</th><th>Actions</th></tr></thead>
+                  <tbody id="host-table-body"></tbody>
+                </table>
+              </div>
+            </article>
+
+            <article class="panel">
+              <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:12px;flex-wrap:wrap;">
+                <h3 style="margin:0;">Attendee Check-In Desk</h3>
+                <input id="attendee-search" placeholder="Search attendee or ticket code..." style="max-width:240px;padding:6px 10px;font-size:0.82rem;" />
+              </div>
+              <div class="table-wrap">
+                <table class="data-table">
+                  <thead><tr><th>Ticket</th><th>Attendee</th><th>Tier</th><th>Event</th><th>Status</th></tr></thead>
+                  <tbody id="attendee-table-body"></tbody>
+                </table>
+              </div>
+            </article>
+          </div>
         </div>
       </section>
     </main>
 
-    <!-- EVENT DETAIL & REGISTER MODAL -->
+    <!-- EVENT DETAIL, MULTI-TIER REGISTER & Q&A MODAL -->
     <div class="modal-backdrop" id="detail-modal" aria-hidden="true">
       <div class="modal detail-modal">
         <button class="modal-close" data-close="detail-modal" aria-label="Close">&times;</button>
@@ -149,10 +162,7 @@
         <h2 id="form-modal-title" style="margin-bottom:14px;">Host a New Event</h2>
         <form id="event-form" class="form-grid">
           <input type="hidden" id="f-id" />
-          <label class="span-2">
-            <span>Event Title</span>
-            <input id="f-title" required placeholder="e.g. Web3 & AI Builder Night" />
-          </label>
+          <label class="span-2"><span>Event Title</span><input id="f-title" required placeholder="e.g. Web3 & AI Builder Night" /></label>
           <label>
             <span>Category</span>
             <select id="f-category">
@@ -174,38 +184,14 @@
               <option value="violet">Violet Wave</option>
             </select>
           </label>
-          <label>
-            <span>Date</span>
-            <input id="f-date" type="date" required />
-          </label>
-          <label>
-            <span>Time</span>
-            <input id="f-time" placeholder="05:30 PM" value="05:30 PM" required />
-          </label>
-          <label>
-            <span>Location</span>
-            <input id="f-location" required placeholder="Auditorium / Online" />
-          </label>
-          <label>
-            <span>Capacity</span>
-            <input id="f-capacity" type="number" min="10" max="2000" value="80" required />
-          </label>
-          <label>
-            <span>Host Name</span>
-            <input id="f-host" required placeholder="Your name or club" value="Akshit" />
-          </label>
-          <label>
-            <span>Ticket Price</span>
-            <input id="f-price" value="Free" required />
-          </label>
-          <label class="span-2">
-            <span>Description</span>
-            <textarea id="f-desc" rows="3" required placeholder="What should attendees expect?"></textarea>
-          </label>
-          <label class="span-2">
-            <span>Agenda (one line per item, optional)</span>
-            <textarea id="f-agenda" rows="3" placeholder="05:30 PM — Check-in&#10;06:00 PM — Main Talk"></textarea>
-          </label>
+          <label><span>Date</span><input id="f-date" type="date" required /></label>
+          <label><span>Time</span><input id="f-time" value="05:30 PM" required /></label>
+          <label><span>Location</span><input id="f-location" required placeholder="Auditorium / Online" /></label>
+          <label><span>Capacity</span><input id="f-capacity" type="number" min="10" max="2000" value="80" required /></label>
+          <label><span>Host Name</span><input id="f-host" required value="Akshit" /></label>
+          <label><span>Ticket Price</span><input id="f-price" value="Free" required /></label>
+          <label class="span-2"><span>Description</span><textarea id="f-desc" rows="3" required></textarea></label>
+          <label class="span-2"><span>Agenda (one line per item)</span><textarea id="f-agenda" rows="3"></textarea></label>
           <div class="span-2" style="display:flex;justify-content:flex-end;gap:10px;">
             <button type="button" class="btn-outline" data-close="form-modal">Cancel</button>
             <button type="submit" class="btn-primary">Save Event</button>
